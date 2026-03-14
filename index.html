@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URGENCE237 — Smart Emergency Response System</title>
+  <link rel="stylesheet" href="Style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== LANDING PAGE ===== -->
+<div id="page-landing" class="page active">
+  <div class="top-bar">
+    <div class="logo">
+      <div class="logo-icon">🚨</div>
+      <span class="logo-text">URGENCE<span>237</span></span>
+    </div>
+    <div class="status-live">
+      <span class="dot-live"></span>
+      System Operational
+    </div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn-ghost" onclick="openModal('login')">Sign In</button>
+      <button class="btn-primary" onclick="openModal('register')">Register</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">🇨🇲 Cameroon Emergency Platform</div>
+      <h1 class="hero-title">
+        SMART<br>
+        <span class="line-red">EMERGENCY</span>
+        RESPONSE
+      </h1>
+      <p class="hero-subtitle">
+        Connecting citizens, hospitals, and ambulance teams in real-time.
+        Faster dispatch. Better outcomes. Smarter coordination for Cameroonian communities.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="openModal('register')">Report Emergency</button>
+        <button class="btn-ghost" onclick="openModal('login')">Access Dashboard →</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="stat-card">
+        <div class="stat-icon red">🚑</div>
+        <div class="stat-info">
+          <div class="stat-value red" id="count-amb">24</div>
+          <div class="stat-label">Active Ambulances on Standby</div>
+        </div>
+        <span class="stat-badge up">Ready</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon orange">🆘</div>
+        <div class="stat-info">
+          <div class="stat-value orange" id="count-active">7</div>
+          <div class="stat-label">Active Emergency Cases</div>
+        </div>
+        <span class="stat-badge alert">Live</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">⏱️</div>
+        <div class="stat-info">
+          <div class="stat-value green">8.4</div>
+          <div class="stat-label">Avg Response Time (minutes)</div>
+        </div>
+        <span class="stat-badge up">↓ 12%</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue">🏥</div>
+        <div class="stat-info">
+          <div class="stat-value blue">12</div>
+          <div class="stat-label">Hospitals Connected</div>
+        </div>
+        <span class="stat-badge up">Online</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP PAGES ===== -->
+<div id="page-app" class="page">
+
+  <!-- NAV -->
+  <nav class="app-nav">
+    <div class="nav-logo">URGENCE<span>237</span></div>
+    <div class="nav-links">
+      <button class="nav-link active" onclick="showSection('dashboard')">Dashboard</button>
+      <button class="nav-link" onclick="showSection('emergencies')">Emergencies</button>
+      <button class="nav-link" onclick="showSection('dispatch')">Dispatch</button>
+      <button class="nav-link" onclick="showSection('report')">Report</button>
+      <button class="nav-link" onclick="showSection('analytics')">Analytics</button>
+      <button class="nav-link" onclick="showSection('profile')">Profile</button>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user" onclick="logout()">
+        <div class="nav-avatar" id="nav-avatar">?</div>
+        <span id="nav-username">User</span>
+        <span style="color:var(--text-dim)">▾</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Navigation</div>
+        <button class="sidebar-item active" onclick="showSection('dashboard')">
+          <span class="item-icon">📊</span> Dashboard
+        </button>
+        <button class="sidebar-item" onclick="showSection('emergencies')">
+          <span class="item-icon">🆘</span> Emergencies
+          <span class="sidebar-badge" id="sb-badge">7</span>
+        </button>
+        <button class="sidebar-item" onclick="showSection('dispatch')">
+          <span class="item-icon">🚑</span> Dispatch
+        </button>
+        <button class="sidebar-item" onclick="showSection('report')">
+          <span class="item-icon">📝</span> New Report
+        </button>
+        <button class="sidebar-item" onclick="showSection('analytics')">
+          <span class="item-icon">📈</span> Analytics
+        </button>
+        <button class="sidebar-item" onclick="showSection('profile')">
+          <span class="item-icon">👤</span> Profile
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Live Status</div>
+        <div style="padding: 0 12px; font-size:13px; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="color:var(--text-muted)">Active calls</span>
+            <span style="color:var(--red); font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600;">7</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="color:var(--text-muted)">Ambulances</span>
+            <span style="color:var(--green); font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600;">24</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="color:var(--text-muted)">Hospitals</span>
+            <span style="color:var(--blue); font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600;">12</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="color:var(--text-muted)">Avg ETA</span>
+            <span style="color:var(--orange); font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600;">8.4m</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding: 0 12px; margin-top: auto; padding-top: 24px; border-top: 1px solid var(--border);">
+        <button onclick="logout()" style="width:100%; padding:10px; background:rgba(232,25,10,0.08); border:1px solid rgba(232,25,10,0.2); color:var(--red); border-radius:8px; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600;">
+          🚪 Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- DASHBOARD SECTION -->
+      <section id="section-dashboard" class="content-section active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">OPERATIONS CENTER</h1>
+            <p class="page-subtitle">Real-time overview · Yaoundé Region · <span id="current-time"></span></p>
+          </div>
+          <button class="btn-primary" onclick="showSection('report')">+ New Emergency</button>
+        </div>
+
+        <div class="alert-ticker">
+          <span class="ticker-label">🔴 Live</span>
+          <span class="ticker-text" id="ticker-text">CRITICAL — Road accident Mvan intersection · Ambulance AMB-04 dispatched · ETA 6 min &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; HIGH — Cardiac arrest Biyem-Assi · AMB-11 en route · ETA 9 min &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MEDIUM — Breathing difficulty Essos district · Pending dispatch</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="kpi-card red">
+            <div class="kpi-top">
+              <span class="kpi-label">Active Emergencies</span>
+              <span class="kpi-icon">🆘</span>
+            </div>
+            <div class="kpi-value">7</div>
+            <div class="kpi-change">3 critical · 2 high · 2 medium</div>
+          </div>
+          <div class="kpi-card green">
+            <div class="kpi-top">
+              <span class="kpi-label">Ambulances Ready</span>
+              <span class="kpi-icon">🚑</span>
+            </div>
+            <div class="kpi-value">17</div>
+            <div class="kpi-change">7 dispatched · 0 offline</div>
+          </div>
+          <div class="kpi-card orange">
+            <div class="kpi-top">
+              <span class="kpi-label">Avg Response Time</span>
+              <span class="kpi-icon">⏱️</span>
+            </div>
+            <div class="kpi-value">8.4<span style="font-size:20px;">m</span></div>
+            <div class="kpi-change" style="color:var(--green);">↓ 12% vs last week</div>
+          </div>
+          <div class="kpi-card blue">
+            <div class="kpi-top">
+              <span class="kpi-label">Resolved Today</span>
+              <span class="kpi-icon">✅</span>
+            </div>
+            <div class="kpi-value">41</div>
+            <div class="kpi-change">↑ 8 vs yesterday</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+          <!-- LIVE MAP -->
+          <div class="card" style="grid-column: span 2;">
+            <div class="card-header">
+              <span class="card-title">🗺️ Live Dispatch Map — Yaoundé</span>
+              <span class="badge active">● Live</span>
+            </div>
+            <div class="map-container">
+              <div class="map-grid"></div>
+
+              <!-- Emergency markers -->
+              <div class="map-marker emergency" style="left:35%;top:40%;" title="Road accident - Critical">
+                <div class="map-label">Mvan — Critical</div>
+              </div>
+              <div class="map-marker emergency" style="left:60%;top:55%;" title="Cardiac arrest - High">
+                <div class="map-label">Biyem-Assi</div>
+              </div>
+              <div class="map-marker emergency" style="left:50%;top:28%;" title="Breathing difficulty">
+                <div class="map-label">Essos</div>
+              </div>
+
+              <!-- Ambulances -->
+              <div class="map-marker ambulance" style="left:38%;top:38%;" title="AMB-04 en route"></div>
+              <div class="map-marker ambulance" style="left:57%;top:50%;" title="AMB-11 en route"></div>
+              <div class="map-marker ambulance" style="left:25%;top:60%;" title="AMB-02 available"></div>
+
+              <!-- Hospitals -->
+              <div class="map-marker hospital" style="left:45%;top:48%;" title="CHU Yaoundé">
+                <div class="map-label">CHU Yaoundé</div>
+              </div>
+              <div class="map-marker hospital" style="left:70%;top:35%;" title="Hôpital Central">
+                <div class="map-label">Hôpital Central</div>
+              </div>
+
+              <div class="map-legend">
+                <div class="legend-item"><span class="dot red"></span> Emergency</div>
+                <div class="legend-item"><span class="dot orange"></span> Ambulance</div>
+                <div class="legend-item"><span class="dot" style="background:var(--blue);display:inline-block;"></span> Hospital</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- ACTIVE EMERGENCIES -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🆘 Active Emergencies</span>
+              <button class="btn-ghost" style="padding:6px 14px; font-size:12px;" onclick="showSection('emergencies')">View All</button>
+            </div>
+            <div class="emergency-feed">
+              <div class="emergency-item critical">
+                <div class="emergency-emoji">🚗</div>
+                <div class="emergency-body">
+                  <div class="emergency-title">Road Accident — Mvan Junction</div>
+                  <div class="emergency-meta">3 injured · AMB-04 dispatched · ETA 6min</div>
+                </div>
+                <div>
+                  <div class="emergency-time">14:32</div>
+                  <span class="badge critical">Critical</span>
+                </div>
+              </div>
+              <div class="emergency-item high">
+                <div class="emergency-emoji">❤️</div>
+                <div class="emergency-body">
+                  <div class="emergency-title">Cardiac Arrest — Biyem-Assi</div>
+                  <div class="emergency-meta">Male, 58y · AMB-11 en route · ETA 9min</div>
+                </div>
+                <div>
+                  <div class="emergency-time">14:41</div>
+                  <span class="badge high">High</span>
+                </div>
+              </div>
+              <div class="emergency-item medium">
+                <div class="emergency-emoji">🫁</div>
+                <div class="emergency-body">
+                  <div class="emergency-title">Breathing Difficulty — Essos</div>
+                  <div class="emergency-meta">Female, 34y · Pending dispatch</div>
+                </div>
+                <div>
+                  <div class="emergency-time">14:48</div>
+                  <span class="badge medium">Medium</span>
+                </div>
+              </div>
+              <div class="emergency-item critical">
+                <div class="emergency-emoji">🔥</div>
+                <div class="emergency-body">
+                  <div class="emergency-title">Fire Burns — Mvog-Ada</div>
+                  <div class="emergency-meta">2 victims · AMB-07 dispatched · ETA 4min</div>
+                </div>
+                <div>
+                  <div class="emergency-time">14:52</div>
+                  <span class="badge critical">Critical</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AMBULANCE STATUS -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🚑 Ambulance Fleet Status</span>
+              <span style="font-size:13px; color:var(--text-muted);">24 units</span>
+            </div>
+            <div class="ambulance-list">
+              <div class="ambulance-item">
+                <div>
+                  <div class="ambulance-id">AMB-04</div>
+                  <div class="ambulance-info"><span class="dot orange"></span>En Route · Mvan</div>
+                </div>
+                <div style="text-align:right;">
+                  <span class="badge dispatch">Dispatched</span>
+                  <div style="font-size:11px; color:var(--text-muted); margin-top:4px; font-family:'JetBrains Mono'">ETA 6min</div>
+                </div>
+              </div>
+              <div class="ambulance-item">
+                <div>
+                  <div class="ambulance-id">AMB-11</div>
+                  <div class="ambulance-info"><span class="dot orange"></span>En Route · Biyem-Assi</div>
+                </div>
+                <div style="text-align:right;">
+                  <span class="badge dispatch">Dispatched</span>
+                  <div style="font-size:11px; color:var(--text-muted); margin-top:4px; font-family:'JetBrains Mono'">ETA 9min</div>
+                </div>
+              </div>
+              <div class="ambulance-item">
+                <div>
+                  <div class="ambulance-id">AMB-02</div>
+                  <div class="ambulance-info"><span class="dot green"></span>Available · Odza Station</div>
+                </div>
+                <div>
+                  <span class="badge active">Ready</span>
+                </div>
+              </div>
+              <div class="ambulance-item">
+                <div>
+                  <div class="ambulance-id">AMB-07</div>
+                  <div class="ambulance-info"><span class="dot orange"></span>En Route · Mvog-Ada</div>
+                </div>
+                <div style="text-align:right;">
+                  <span class="badge dispatch">Dispatched</span>
+                  <div style="font-size:11px; color:var(--text-muted); margin-top:4px; font-family:'JetBrains Mono'">ETA 4min</div>
+                </div>
+              </div>
+              <div class="ambulance-item">
+                <div>
+                  <div class="ambulance-id">AMB-15</div>
+                  <div class="ambulance-info"><span class="dot green"></span>Available · Ngousso Station</div>
+                </div>
+                <div>
+                  <span class="badge active">Ready</span>
+                </div>
+              </div>
+              <div class="ambulance-item">
+                <div>
+                  <div class="ambulance-id">AMB-09</div>
+                  <div class="ambulance-info"><span class="dot gray"></span>Maintenance</div>
+                </div>
+                <div>
+                  <span class="badge resolved">Offline</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EMERGENCIES SECTION -->
+      <section id="section-emergencies" class="content-section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">ALL EMERGENCIES</h1>
+            <p class="page-subtitle">Complete emergency log · 48 total today</p>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <select style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:6px;font-family:'DM Sans';font-size:13px;outline:none;" onchange="filterEmergencies(this.value)">
+              <option value="all">All Severities</option>
+              <option value="critical">Critical Only</option>
+              <option value="high">High Only</option>
+              <option value="medium">Medium Only</option>
+              <option value="resolved">Resolved</option>
+            </select>
+            <button class="btn-primary" style="padding:8px 20px;font-size:13px;" onclick="showSection('report')">+ New Report</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <table class="data-table" id="emergencies-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Type</th>
+                <th>Location</th>
+                <th>Severity</th>
+                <th>Reported</th>
+                <th>Assigned</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="emergency-tbody">
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DISPATCH SECTION -->
+      <section id="section-dispatch" class="content-section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">DISPATCH CENTER</h1>
+            <p class="page-subtitle">Assign ambulances to active emergencies</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🆘 Pending Dispatch</span>
+              <span class="badge pending">3 waiting</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div style="background:var(--surface2);border:1px solid rgba(232,25,10,0.3);border-radius:10px;padding:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span style="font-weight:600;font-size:15px;">🫁 Breathing Difficulty</span>
+                  <span class="badge medium">Medium</span>
+                </div>
+                <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">📍 Essos District · Reported 14:48 · Female, 34y</div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                  <select id="amb-select-1" style="flex:1;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:6px;font-family:'DM Sans';font-size:13px;outline:none;">
+                    <option value="">Select Ambulance...</option>
+                    <option value="AMB-02">AMB-02 — Odza Station (3.2km)</option>
+                    <option value="AMB-15">AMB-15 — Ngousso (5.1km)</option>
+                    <option value="AMB-18">AMB-18 — Bastos (6.8km)</option>
+                  </select>
+                  <button class="btn-primary" style="padding:8px 18px;font-size:13px;white-space:nowrap;" onclick="dispatchAmbulance('amb-select-1', 'Essos District')">Dispatch</button>
+                </div>
+              </div>
+
+              <div style="background:var(--surface2);border:1px solid rgba(245,158,11,0.3);border-radius:10px;padding:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span style="font-weight:600;font-size:15px;">🤕 Fall Injury</span>
+                  <span class="badge high">High</span>
+                </div>
+                <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">📍 Nlongkak · Reported 14:55 · Male, 72y · Possible fracture</div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                  <select id="amb-select-2" style="flex:1;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:6px;font-family:'DM Sans';font-size:13px;outline:none;">
+                    <option value="">Select Ambulance...</option>
+                    <option value="AMB-02">AMB-02 — Odza Station (4.5km)</option>
+                    <option value="AMB-15">AMB-15 — Ngousso (2.9km)</option>
+                    <option value="AMB-18">AMB-18 — Bastos (3.1km)</option>
+                  </select>
+                  <button class="btn-primary" style="padding:8px 18px;font-size:13px;white-space:nowrap;" onclick="dispatchAmbulance('amb-select-2', 'Nlongkak')">Dispatch</button>
+                </div>
+              </div>
+
+              <div style="background:var(--surface2);border:1px solid rgba(59,130,246,0.2);border-radius:10px;padding:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span style="font-weight:600;font-size:15px;">🤰 Difficult Labor</span>
+                  <span class="badge high">High</span>
+                </div>
+                <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">📍 Etoudi · Reported 15:02 · Pregnant woman</div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                  <select id="amb-select-3" style="flex:1;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:6px;font-family:'DM Sans';font-size:13px;outline:none;">
+                    <option value="">Select Ambulance...</option>
+                    <option value="AMB-02">AMB-02 — Odza (7.2km)</option>
+                    <option value="AMB-18">AMB-18 — Bastos (2.1km)</option>
+                    <option value="AMB-22">AMB-22 — Mfandena (3.4km)</option>
+                  </select>
+                  <button class="btn-primary" style="padding:8px 18px;font-size:13px;white-space:nowrap;" onclick="dispatchAmbulance('amb-select-3', 'Etoudi')">Dispatch</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">🏥 Hospital Availability</span>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Hospital</th>
+                    <th>Beds</th>
+                    <th>ER</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>CHU Yaoundé</strong></td>
+                    <td style="font-family:'JetBrains Mono';font-size:13px;">12 / 40</td>
+                    <td><span class="badge active">Open</span></td>
+                    <td><span class="dot green"></span>Available</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hôpital Central</strong></td>
+                    <td style="font-family:'JetBrains Mono';font-size:13px;">3 / 30</td>
+                    <td><span class="badge high">Busy</span></td>
+                    <td><span class="dot orange"></span>Limited</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Clinique La Croisade</strong></td>
+                    <td style="font-family:'JetBrains Mono';font-size:13px;">8 / 15</td>
+                    <td><span class="badge active">Open</span></td>
+                    <td><span class="dot green"></span>Available</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Polyclinique Bastos</strong></td>
+                    <td style="font-family:'JetBrains Mono';font-size:13px;">1 / 10</td>
+                    <td><span class="badge critical">Full</span></td>
+                    <td><span class="dot red"></span>Critical</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hôpital Général</strong></td>
+                    <td style="font-family:'JetBrains Mono';font-size:13px;">20 / 50</td>
+                    <td><span class="badge active">Open</span></td>
+                    <td><span class="dot green"></span>Available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">📡 Dispatch Log</span>
+              </div>
+              <div id="dispatch-log" style="display:flex;flex-direction:column;gap:8px;max-height:200px;overflow-y:auto;">
+                <div style="font-size:13px;color:var(--text-muted);padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;">
+                  <span style="font-family:'JetBrains Mono';font-size:11px;color:var(--text-dim);">14:33</span>
+                  <span>AMB-04 dispatched → Mvan Junction (Critical)</span>
+                </div>
+                <div style="font-size:13px;color:var(--text-muted);padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;">
+                  <span style="font-family:'JetBrains Mono';font-size:11px;color:var(--text-dim);">14:42</span>
+                  <span>AMB-11 dispatched → Biyem-Assi (High)</span>
+                </div>
+                <div style="font-size:13px;color:var(--text-muted);padding:8px 0;display:flex;gap:10px;">
+                  <span style="font-family:'JetBrains Mono';font-size:11px;color:var(--text-dim);">14:53</span>
+                  <span>AMB-07 dispatched → Mvog-Ada (Critical)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORT SECTION -->
+      <section id="section-report" class="content-section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">REPORT EMERGENCY</h1>
+            <p class="page-subtitle">Submit a new emergency incident report</p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h2 class="form-title">🆘 New Emergency Report</h2>
+          <p class="form-subtitle">Fill in all required details. Critical emergencies are prioritized automatically.</p>
+
+          <form id="emergency-form" onsubmit="submitEmergency(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Emergency Type *</label>
+                <select required>
+                  <option value="">Select type...</option>
+                  <option>Road Accident</option>
+                  <option>Cardiac Arrest</option>
+                  <option>Breathing Difficulty</option>
+                  <option>Fire Burns</option>
+                  <option>Fall Injury</option>
+                  <option>Difficult Labor</option>
+                  <option>Poisoning</option>
+                  <option>Violence/Assault</option>
+                  <option>Drowning</option>
+                  <option>Seizure/Convulsion</option>
+                  <option>Stroke</option>
+                  <option>Other Medical</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>District / Neighborhood *</label>
+                <select required>
+                  <option value="">Select district...</option>
+                  <option>Mvan</option>
+                  <option>Biyem-Assi</option>
+                  <option>Essos</option>
+                  <option>Mvog-Ada</option>
+                  <option>Nlongkak</option>
+                  <option>Etoudi</option>
+                  <option>Bastos</option>
+                  <option>Ngousso</option>
+                  <option>Mfandena</option>
+                  <option>Odza</option>
+                  <option>Nkoldongo</option>
+                  <option>Mendong</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Precise Address / Landmark *</label>
+              <input type="text" placeholder="e.g., Near Total petrol station, opposite carrefour school..." required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Number of Victims</label>
+                <input type="number" min="1" max="50" value="1" placeholder="1">
+              </div>
+              <div class="form-group">
+                <label>Victim Age (if known)</label>
+                <input type="text" placeholder="e.g., ~35 years">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Severity Level *</label>
+              <div class="severity-selector">
+                <button type="button" class="severity-btn critical active" onclick="setSeverity(this,'critical')">🔴 Critical</button>
+                <button type="button" class="severity-btn high" onclick="setSeverity(this,'high')">🟠 High</button>
+                <button type="button" class="severity-btn medium" onclick="setSeverity(this,'medium')">🔵 Medium</button>
+                <button type="button" class="severity-btn low" onclick="setSeverity(this,'low')">🟢 Low</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Description / Additional Details</label>
+              <textarea placeholder="Describe what happened, current victim condition, hazards at scene, access points..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Reporter Name *</label>
+                <input type="text" placeholder="Your full name" required>
+              </div>
+              <div class="form-group">
+                <label>Contact Phone *</label>
+                <input type="tel" placeholder="+237 6XX XXX XXX" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Nearest Hospital Preference</label>
+              <select>
+                <option value="">Auto-select nearest available</option>
+                <option>CHU Yaoundé</option>
+                <option>Hôpital Central</option>
+                <option>Clinique La Croisade</option>
+                <option>Hôpital Général</option>
+                <option>Polyclinique Bastos</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-primary btn-full" style="margin-top:8px;">
+              🚨 Submit Emergency Report
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ANALYTICS SECTION -->
+      <section id="section-analytics" class="content-section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">ANALYTICS & INSIGHTS</h1>
+            <p class="page-subtitle">Emergency response data · Predictive analytics · February 2026</p>
+          </div>
+          <button class="btn-ghost" style="padding:8px 18px;font-size:13px;" onclick="exportReport()">📥 Export PDF</button>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom:28px;">
+          <div class="kpi-card red">
+            <div class="kpi-top"><span class="kpi-label">This Month</span><span class="kpi-icon">📊</span></div>
+            <div class="kpi-value">1,247</div>
+            <div class="kpi-change">Total emergencies reported</div>
+          </div>
+          <div class="kpi-card green">
+            <div class="kpi-top"><span class="kpi-label">Resolution Rate</span><span class="kpi-icon">✅</span></div>
+            <div class="kpi-value">94<span style="font-size:20px;">%</span></div>
+            <div class="kpi-change" style="color:var(--green);">↑ 3% vs last month</div>
+          </div>
+          <div class="kpi-card orange">
+            <div class="kpi-top"><span class="kpi-label">Avg Response</span><span class="kpi-icon">⏱️</span></div>
+            <div class="kpi-value">8.4<span style="font-size:20px;">m</span></div>
+            <div class="kpi-change" style="color:var(--green);">↓ 1.2min vs target</div>
+          </div>
+          <div class="kpi-card blue">
+            <div class="kpi-top"><span class="kpi-label">Lives Assisted</span><span class="kpi-icon">💙</span></div>
+            <div class="kpi-value">1,174</div>
+            <div class="kpi-change">+87 this week</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">📊 Emergencies by Type</span>
+            </div>
+            <div class="chart-bar-container">
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Road Accident</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill red" style="width:72%">360</div>
+                </div>
+              </div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Cardiac</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill orange" style="width:48%">238</div>
+                </div>
+              </div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Respiratory</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill blue" style="width:35%">174</div>
+                </div>
+              </div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Falls/Trauma</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill green" style="width:28%">142</div>
+                </div>
+              </div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Obstetric</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill blue" style="width:22%">108</div>
+                </div>
+              </div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Burns/Fire</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill red" style="width:15%">76</div>
+                </div>
+              </div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Other</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill green" style="width:30%">149</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🗺️ Hotspot Zones (Yaoundé)</span>
+            </div>
+            <div class="chart-bar-container">
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Mvan</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill red" style="width:80%">198</div>
+                </div>
+              </div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Biyem-Assi</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill red" style="width:65%">162</div>
+                </div>
+              </div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Mvog-Ada</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill orange" style="width:52%">130</div>
+                </div>
+              </div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Essos</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill orange" style="width:44%">109</div>
+                </div>
+              </div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Ngousso</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill blue" style="width:36%">89</div>
+                </div>
+              </div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Nlongkak</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill green" style="width:28%">70</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" style="grid-column: span 2;">
+            <div class="card-header">
+              <span class="card-title">🤖 AI Predictions (Next 24h)</span>
+              <span class="badge pending">ML Model</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div style="background:rgba(232,25,10,0.06);border:1px solid rgba(232,25,10,0.2);border-radius:10px;padding:16px;display:flex;align-items:center;gap:16px;">
+                <div style="font-size:28px;">🔮</div>
+                <div>
+                  <div style="font-weight:600;margin-bottom:4px;">Peak Emergency Period: 17:00–20:00</div>
+                  <div style="font-size:13px;color:var(--text-muted);">Model predicts 34% more road accidents during evening rush. Recommend pre-positioning AMB-02, AMB-15 near Mvan and Biyem-Assi corridors.</div>
+                </div>
+                <span class="badge critical" style="flex-shrink:0;">92% confidence</span>
+              </div>
+              <div style="background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.2);border-radius:10px;padding:16px;display:flex;align-items:center;gap:16px;">
+                <div style="font-size:28px;">🏥</div>
+                <div>
+                  <div style="font-weight:600;margin-bottom:4px;">CHU Yaoundé capacity warning for tonight</div>
+                  <div style="font-size:13px;color:var(--text-muted);">Based on current trajectory, CHU may reach 90% ER capacity by 21:00. Recommend diverting non-critical cases to Hôpital Général.</div>
+                </div>
+                <span class="badge high" style="flex-shrink:0;">78% confidence</span>
+              </div>
+              <div style="background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.2);border-radius:10px;padding:16px;display:flex;align-items:center;gap:16px;">
+                <div style="font-size:28px;">🚑</div>
+                <div>
+                  <div style="font-weight:600;margin-bottom:4px;">AMB-09 maintenance window optimal tomorrow</div>
+                  <div style="font-size:13px;color:var(--text-muted);">Low predicted demand between 06:00–09:00 Saturday. Good window to bring AMB-09 online and service AMB-17.</div>
+                </div>
+                <span class="badge medium" style="flex-shrink:0;">85% confidence</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">⏱️ Response Times</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                  <span style="font-size:13px;color:var(--text-muted);">Critical (target 10m)</span>
+                  <span style="font-family:'JetBrains Mono';font-size:13px;color:var(--green);">7.2m avg</span>
+                </div>
+                <div style="height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;">
+                  <div style="width:72%;height:100%;background:var(--green);border-radius:4px;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                  <span style="font-size:13px;color:var(--text-muted);">High (target 15m)</span>
+                  <span style="font-family:'JetBrains Mono';font-size:13px;color:var(--green);">9.8m avg</span>
+                </div>
+                <div style="height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;">
+                  <div style="width:65%;height:100%;background:var(--green);border-radius:4px;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                  <span style="font-size:13px;color:var(--text-muted);">Medium (target 20m)</span>
+                  <span style="font-family:'JetBrains Mono';font-size:13px;color:var(--orange);">18.4m avg</span>
+                </div>
+                <div style="height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;">
+                  <div style="width:92%;height:100%;background:var(--orange);border-radius:4px;"></div>
+                </div>
+              </div>
+              <div style="margin-top:8px;padding-top:12px;border-top:1px solid var(--border);">
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Ambulance Utilization</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <div style="text-align:center;background:var(--surface2);border-radius:6px;padding:8px 12px;">
+                    <div style="font-family:'Bebas Neue';font-size:22px;color:var(--orange);">71%</div>
+                    <div style="font-size:10px;color:var(--text-muted);">Fleet active</div>
+                  </div>
+                  <div style="text-align:center;background:var(--surface2);border-radius:6px;padding:8px 12px;">
+                    <div style="font-family:'Bebas Neue';font-size:22px;color:var(--green);">17</div>
+                    <div style="font-size:10px;color:var(--text-muted);">Available</div>
+                  </div>
+                  <div style="text-align:center;background:var(--surface2);border-radius:6px;padding:8px 12px;">
+                    <div style="font-family:'Bebas Neue';font-size:22px;color:var(--red);">7</div>
+                    <div style="font-size:10px;color:var(--text-muted);">Dispatched</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE SECTION -->
+      <section id="section-profile" class="content-section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">MY PROFILE</h1>
+            <p class="page-subtitle">Account settings and activity history</p>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-card">
+            <div class="profile-avatar-lg" id="profile-avatar-lg">?</div>
+            <div class="profile-name" id="profile-name">Loading...</div>
+            <div class="profile-role" id="profile-role">—</div>
+
+            <div class="profile-stats">
+              <div class="profile-stat">
+                <div class="profile-stat-val" id="ps-reports">12</div>
+                <div class="profile-stat-label">Reports</div>
+              </div>
+              <div class="profile-stat">
+                <div class="profile-stat-val" id="ps-resolved">10</div>
+                <div class="profile-stat-label">Resolved</div>
+              </div>
+              <div class="profile-stat">
+                <div class="profile-stat-val">94%</div>
+                <div class="profile-stat-label">Resolution</div>
+              </div>
+              <div class="profile-stat">
+                <div class="profile-stat-val">8.4m</div>
+                <div class="profile-stat-label">Avg ETA</div>
+              </div>
+            </div>
+
+            <button class="btn-primary" style="width:100%;margin-top:20px;padding:12px;" onclick="showNotification('Profile updated!', 'Your information has been saved.', '✅')">
+              Save Profile
+            </button>
+            <button class="btn-ghost" style="width:100%;margin-top:10px;padding:12px;" onclick="logout()">
+              Sign Out
+            </button>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">✏️ Personal Information</span>
+              </div>
+              <div class="form-row" style="margin-bottom:16px;">
+                <div class="form-group" style="margin:0;">
+                  <label>Full Name</label>
+                  <input type="text" id="profile-input-name" value="John Doe">
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label>Phone</label>
+                  <input type="text" value="+237 6XX XXX XXX">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group" style="margin:0;">
+                  <label>Email</label>
+                  <input type="email" value="user@example.com">
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label>District</label>
+                  <select>
+                    <option>Yaoundé I</option>
+                    <option>Yaoundé II</option>
+                    <option>Yaoundé III</option>
+                    <option>Yaoundé IV</option>
+                    <option>Yaoundé V</option>
+                    <option>Yaoundé VI</option>
+                    <option>Yaoundé VII</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">📋 Recent Activity</span>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Date</th><th>Action</th><th>Details</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-family:'JetBrains Mono';font-size:12px;color:var(--text-muted);">Feb 27</td>
+                    <td>Emergency Report</td>
+                    <td>Road Accident · Mvan</td>
+                    <td><span class="badge active">Resolved</span></td>
+                  </tr>
+                  <tr>
+                    <td style="font-family:'JetBrains Mono';font-size:12px;color:var(--text-muted);">Feb 25</td>
+                    <td>Emergency Report</td>
+                    <td>Cardiac Arrest · Essos</td>
+                    <td><span class="badge active">Resolved</span></td>
+                  </tr>
+                  <tr>
+                    <td style="font-family:'JetBrains Mono';font-size:12px;color:var(--text-muted);">Feb 22</td>
+                    <td>Emergency Report</td>
+                    <td>Fall Injury · Nlongkak</td>
+                    <td><span class="badge active">Resolved</span></td>
+                  </tr>
+                  <tr>
+                    <td style="font-family:'JetBrains Mono';font-size:12px;color:var(--text-muted);">Feb 18</td>
+                    <td>Login</td>
+                    <td>Web access</td>
+                    <td><span class="badge medium">Success</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')">✕</button>
+    <h2>SIGN IN</h2>
+    <p>Access your URGENCE237 account</p>
+
+    <div class="role-selector">
+      <div class="role-btn active" onclick="selectRole(this,'citizen')">
+        <span class="role-emoji">👤</span>
+        <span class="role-name">Citizen</span>
+      </div>
+      <div class="role-btn" onclick="selectRole(this,'dispatcher')">
+        <span class="role-emoji">📡</span>
+        <span class="role-name">Dispatcher</span>
+      </div>
+      <div class="role-btn" onclick="selectRole(this,'hospital')">
+        <span class="role-emoji">🏥</span>
+        <span class="role-name">Hospital</span>
+      </div>
+    </div>
+
+    <form onsubmit="login(event)">
+      <div class="form-group">
+        <label>Email or Phone</label>
+        <input type="text" id="login-email" placeholder="your@email.com or +237..." required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Sign In →</button>
+    </form>
+    <div class="form-footer">
+      Don't have an account? <a onclick="switchModal('login','register')">Create one</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGISTER MODAL ===== -->
+<div class="modal-overlay" id="modal-register">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('register')">✕</button>
+    <h2>REGISTER</h2>
+    <p>Join the URGENCE237 emergency network</p>
+
+    <div class="role-selector">
+      <div class="role-btn active" onclick="selectRole(this,'citizen')">
+        <span class="role-emoji">👤</span>
+        <span class="role-name">Citizen</span>
+      </div>
+      <div class="role-btn" onclick="selectRole(this,'driver')">
+        <span class="role-emoji">🚑</span>
+        <span class="role-name">Driver</span>
+      </div>
+      <div class="role-btn" onclick="selectRole(this,'hospital')">
+        <span class="role-emoji">🏥</span>
+        <span class="role-name">Hospital</span>
+      </div>
+    </div>
+
+    <form onsubmit="register(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="reg-name" placeholder="Jean-Pierre Mbarga" required>
+        </div>
+        <div class="form-group">
+          <label>Phone *</label>
+          <input type="tel" id="reg-phone" placeholder="+237 6XX XXX XXX" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" id="reg-email" placeholder="you@example.com" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" id="reg-password" placeholder="••••••••" required>
+        </div>
+        <div class="form-group">
+          <label>District</label>
+          <select id="reg-district">
+            <option>Yaoundé I</option>
+            <option>Yaoundé II</option>
+            <option>Yaoundé III</option>
+            <option>Douala I</option>
+            <option>Douala II</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Create Account →</button>
+    </form>
+    <div class="form-footer">
+      Already registered? <a onclick="switchModal('register','login')">Sign in</a>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="notification-stack" id="notification-stack"></div>
+
+<script>
+  // ===== STATE =====
+  let currentUser = null;
+  let selectedRole = 'citizen';
+  let selectedSeverity = 'critical';
+
+  const emergencyData = [
+    { id:'EM-001', type:'Road Accident', location:'Mvan Junction', severity:'critical', time:'14:32', assigned:'AMB-04', status:'dispatch' },
+    { id:'EM-002', type:'Cardiac Arrest', location:'Biyem-Assi', severity:'critical', time:'14:41', assigned:'AMB-11', status:'dispatch' },
+    { id:'EM-003', type:'Breathing Difficulty', location:'Essos District', severity:'medium', time:'14:48', assigned:'—', status:'pending' },
+    { id:'EM-004', type:'Fire Burns', location:'Mvog-Ada', severity:'critical', time:'14:52', assigned:'AMB-07', status:'dispatch' },
+    { id:'EM-005', type:'Fall Injury', location:'Nlongkak', severity:'high', time:'14:55', assigned:'—', status:'pending' },
+    { id:'EM-006', type:'Difficult Labor', location:'Etoudi', severity:'high', time:'15:02', assigned:'—', status:'pending' },
+    { id:'EM-007', type:'Stroke', location:'Bastos', severity:'critical', time:'15:08', assigned:'AMB-03', status:'dispatch' },
+    { id:'EM-008', type:'Road Accident', location:'Mfandena', severity:'high', time:'13:15', assigned:'AMB-06', status:'resolved' },
+    { id:'EM-009', type:'Poisoning', location:'Ngousso', severity:'medium', time:'12:40', assigned:'AMB-14', status:'resolved' },
+    { id:'EM-010', type:'Seizure', location:'Odza', severity:'high', time:'11:22', assigned:'AMB-02', status:'resolved' },
+  ];
+
+  // ===== INIT =====
+  function init() {
+    renderEmergencies('all');
+    updateClock();
+    setInterval(updateClock, 1000);
+    animateCounters();
+  }
+
+  function updateClock() {
+    const el = document.getElementById('current-time');
+    if (el) el.textContent = new Date().toLocaleTimeString('en-CM', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+  }
+
+  function animateCounters() {
+    // Simple counter animation
+    const counters = [
+      { el: document.getElementById('count-amb'), target: 24 },
+      { el: document.getElementById('count-active'), target: 7 },
+    ];
+    counters.forEach(({ el, target }) => {
+      if (!el) return;
+      let val = 0;
+      const step = Math.ceil(target / 30);
+      const interval = setInterval(() => {
+        val = Math.min(val + step, target);
+        el.textContent = val;
+        if (val >= target) clearInterval(interval);
+      }, 50);
+    });
+  }
+
+  // ===== MODALS =====
+  function openModal(type) {
+    document.getElementById(`modal-${type}`).classList.add('open');
+  }
+
+  function closeModal(type) {
+    document.getElementById(`modal-${type}`).classList.remove('open');
+  }
+
+  function switchModal(from, to) {
+    closeModal(from);
+    setTimeout(() => openModal(to), 200);
+  }
+
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.classList.remove('open');
+    });
+  });
+
+  // ===== AUTH =====
+  function selectRole(btn, role) {
+    btn.closest('.role-selector').querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedRole = role;
+  }
+
+  function login(e) {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value;
+    const name = email.split('@')[0] || 'User';
+    currentUser = { name: capitalize(name), role: selectedRole, email };
+    closeModal('login');
+    enterApp();
+  }
+
+  function register(e) {
+    e.preventDefault();
+    const name = document.getElementById('reg-name').value;
+    const email = document.getElementById('reg-email').value;
+    currentUser = { name, role: selectedRole, email };
+    closeModal('register');
+    enterApp();
+  }
+
+  function enterApp() {
+    document.getElementById('page-landing').classList.remove('active');
+    document.getElementById('page-app').classList.add('active');
+
+    // Set user UI
+    const initials = currentUser.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    document.getElementById('nav-avatar').textContent = initials;
+    document.getElementById('nav-username').textContent = currentUser.name;
+    document.getElementById('profile-avatar-lg').textContent = initials;
+    document.getElementById('profile-name').textContent = currentUser.name.toUpperCase();
+    document.getElementById('profile-role').textContent = roleLabel(currentUser.role);
+    document.getElementById('profile-input-name').value = currentUser.name;
+
+    showNotification('Welcome back!', `Signed in as ${currentUser.name} · ${roleLabel(currentUser.role)}`, '🚨');
+    setTimeout(() => showNotification('⚠️ Active emergency', 'Critical: Road accident at Mvan — AMB-04 dispatched', '🚑'), 2500);
+  }
+
+  function logout() {
+    currentUser = null;
+    document.getElementById('page-app').classList.remove('active');
+    document.getElementById('page-landing').classList.add('active');
+    showSection('dashboard');
+  }
+
+  // ===== NAVIGATION =====
+  function showSection(section) {
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    document.querySelectorAll('.sidebar-item').forEach(l => l.classList.remove('active'));
+
+    const el = document.getElementById(`section-${section}`);
+    if (el) el.classList.add('active');
+
+    document.querySelectorAll('.nav-link, .sidebar-item').forEach(l => {
+      if (l.getAttribute('onclick')?.includes(section)) l.classList.add('active');
+    });
+  }
+
+  // ===== EMERGENCIES =====
+  function renderEmergencies(filter) {
+    const tbody = document.getElementById('emergency-tbody');
+    if (!tbody) return;
+    const filtered = filter === 'all' ? emergencyData : emergencyData.filter(e => e.severity === filter || e.status === filter);
+    tbody.innerHTML = filtered.map(e => `
+      <tr>
+        <td style="font-family:'JetBrains Mono';font-size:12px;">${e.id}</td>
+        <td style="font-weight:500;">${e.type}</td>
+        <td style="color:var(--text-muted);">${e.location}</td>
+        <td><span class="badge ${e.severity}">${e.severity.charAt(0).toUpperCase()+e.severity.slice(1)}</span></td>
+        <td style="font-family:'JetBrains Mono';font-size:12px;">${e.time}</td>
+        <td style="font-family:'JetBrains Mono';font-size:12px;">${e.assigned}</td>
+        <td><span class="badge ${e.status}">${statusLabel(e.status)}</span></td>
+        <td>
+          ${e.status === 'pending'
+            ? `<button onclick="autoDispatch('${e.id}')" style="background:var(--red);color:white;border:none;padding:5px 12px;border-radius:5px;cursor:pointer;font-size:12px;font-weight:600;font-family:'DM Sans'">Dispatch</button>`
+            : e.status === 'dispatch'
+              ? `<button onclick="resolveEmergency('${e.id}')" style="background:rgba(34,197,94,0.15);color:var(--green);border:1px solid rgba(34,197,94,0.3);padding:5px 12px;border-radius:5px;cursor:pointer;font-size:12px;font-weight:600;font-family:'DM Sans'">Resolve</button>`
+              : `<span style="font-size:12px;color:var(--text-dim);">Closed</span>`
+          }
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function filterEmergencies(val) {
+    renderEmergencies(val);
+  }
+
+  function autoDispatch(id) {
+    const em = emergencyData.find(e => e.id === id);
+    if (!em) return;
+    em.assigned = 'AMB-' + String(Math.floor(Math.random() * 20) + 1).padStart(2, '0');
+    em.status = 'dispatch';
+    renderEmergencies('all');
+    showNotification('Dispatched!', `${em.assigned} assigned to ${em.type} at ${em.location}`, '🚑');
+
+    // Update dispatch log
+    const log = document.getElementById('dispatch-log');
+    if (log) {
+      const entry = document.createElement('div');
+      entry.style.cssText = 'font-size:13px;color:var(--text-muted);padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;';
+      const now = new Date();
+      entry.innerHTML = `<span style="font-family:'JetBrains Mono';font-size:11px;color:var(--text-dim);">${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}</span><span>${em.assigned} dispatched → ${em.location} (${em.severity})</span>`;
+      log.prepend(entry);
+    }
+  }
+
+  function resolveEmergency(id) {
+    const em = emergencyData.find(e => e.id === id);
+    if (!em) return;
+    em.status = 'resolved';
+    renderEmergencies('all');
+    showNotification('Resolved ✅', `${em.type} at ${em.location} marked as resolved`, '✅');
+  }
+
+  // ===== DISPATCH =====
+  function dispatchAmbulance(selectId, location) {
+    const sel = document.getElementById(selectId);
+    if (!sel.value) { showNotification('Error', 'Please select an ambulance first', '⚠️'); return; }
+    const amb = sel.value;
+    sel.closest('div').querySelector('.btn-primary').style.background = 'var(--green)';
+    sel.closest('div').querySelector('.btn-primary').textContent = '✓ Dispatched';
+    sel.disabled = true;
+    showNotification(`${amb} dispatched!`, `En route to ${location}. ETA calculating...`, '🚑');
+
+    // Add to log
+    const log = document.getElementById('dispatch-log');
+    if (log) {
+      const entry = document.createElement('div');
+      entry.style.cssText = 'font-size:13px;color:var(--text-muted);padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;';
+      const now = new Date();
+      entry.innerHTML = `<span style="font-family:'JetBrains Mono';font-size:11px;color:var(--text-dim);">${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}</span><span>${amb} dispatched → ${location}</span>`;
+      log.prepend(entry);
+    }
+  }
+
+  // ===== EMERGENCY FORM =====
+  function setSeverity(btn, severity) {
+    btn.closest('.severity-selector').querySelectorAll('.severity-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedSeverity = severity;
+  }
+
+  function submitEmergency(e) {
+    e.preventDefault();
+    const newId = 'EM-' + String(emergencyData.length + 1).padStart(3, '0');
+    const now = new Date();
+    const timeStr = `${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+    emergencyData.unshift({
+      id: newId,
+      type: e.target.querySelector('select').value || 'Medical Emergency',
+      location: 'Yaoundé',
+      severity: selectedSeverity,
+      time: timeStr,
+      assigned: '—',
+      status: 'pending'
+    });
+
+    e.target.reset();
+    setSeverity(e.target.querySelector('.severity-btn.critical'), 'critical');
+    showNotification('Emergency reported!', `${newId} logged. Dispatcher notified. Help is on the way.`, '🆘');
+    setTimeout(() => showSection('emergencies'), 1200);
+  }
+
+  // ===== ANALYTICS =====
+  function exportReport() {
+    showNotification('Export started', 'Analytics report generating as PDF...', '📥');
+    setTimeout(() => showNotification('Export ready', 'Report downloaded: URGENCE237_Feb2026.pdf', '✅'), 1800);
+  }
+
+  // ===== NOTIFICATIONS =====
+  function showNotification(title, msg, icon = '🔔') {
+    const stack = document.getElementById('notification-stack');
+    const notif = document.createElement('div');
+    notif.className = 'notification';
+    notif.innerHTML = `
+      <div class="notification-icon">${icon}</div>
+      <div class="notification-body">
+        <div class="notification-title">${title}</div>
+        <div class="notification-msg">${msg}</div>
+      </div>
+      <button class="notification-close" onclick="this.closest('.notification').remove()">✕</button>
+    `;
+    stack.appendChild(notif);
+    setTimeout(() => { if (notif.parentNode) notif.remove(); }, 5000);
+  }
+
+  // ===== UTILS =====
+  function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function roleLabel(role) {
+    const labels = { citizen: 'Citizen Reporter', dispatcher: 'Dispatch Officer', hospital: 'Hospital Staff', driver: 'Ambulance Driver' };
+    return labels[role] || role;
+  }
+
+  function statusLabel(status) {
+    const labels = { pending: 'Pending', dispatch: 'Dispatched', resolved: 'Resolved', active: 'Active' };
+    return labels[status] || status;
+  }
+
+  // ===== START =====
+  init();
+</script>
+</body>
+</html>
